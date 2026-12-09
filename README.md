@@ -1,59 +1,80 @@
-# NEXUS OS — Release Candidate 1 (`v1.0.0-rc.1`)
+# 🚀 NEXUS — Videojuego Táctico y de Exploración Espacial (v1.0.0)
 
-Videojuego espacial y simulador de cabina interactiva desarrollado en **C# (.NET 8 Windows Forms)** con renderizado GDI+ a 60 FPS, reconocimiento biométrico facial (`OpenCvSharp4`), síntesis de voz (`System.Speech`), soporte para mandos físicos/móviles y persistencia relacional en **SQL Server**.
-
----
-
-## 1. Requisitos del Sistema
-* **Sistema Operativo:** Windows 10 / Windows 11 (x64).
-* **Runtime:** [.NET 8.0 Desktop Runtime](https://dotnet.microsoft.com/es-es/download/dotnet/8.0).
-* **Base de Datos:** Microsoft SQL Server 2019 / 2022 (instancia `.\SQLEXPRESS` con Autenticación de Windows habilitada).
-* **Hardware opcional:** Cámara web (para acceso biométrico facial), altavoces/auriculares (para asistente de voz IA) y mando USB/Bluetooth DirectInput.
+**NEXUS** es un videojuego de escritorio desarrollado en **C# (.NET 8 Windows Forms)** que combina exploración táctica, narrativa interactiva mediante síntesis de voz (`System.Speech`), visión artificial (`OpenCvSharp4`) y persistencia completa de partidas en **Microsoft SQL Server**.
 
 ---
 
-## 2. Instalación, Configuración y Ejecución
+## 📦 Descarga e Instalación Rápida (Release v1.0.0)
+1. Dirígete a la sección **[Releases (`v1.0.0`)](https://github.com/Jul-Lar/NEXUS-Proyecto/releases)** y descarga:
+   * `NEXUS_Instalador_v1.0.0.zip` (Paquete ClickOnce con `setup.exe` y `NexusForms.application`).
+   * `01_NEXUS_DB_Completa.sql` (Script de creación de base de datos).
+2. Ejecuta `01_NEXUS_DB_Completa.sql` en **SQL Server Management Studio (SSMS)** para desplegar `NEXUS_DB`.
+3. Descomprime el instalador y ejecuta **`setup.exe`** para instalar la aplicación en Windows 10/11.
 
-### Opción A — Ejecución rápida mediante paquete Release (Recomendada para QA)
-1. Descarga el archivo `NEXUS-v1.0.0-rc.1-win-x64.zip` desde la sección **Releases (`v1.0.0-rc.1`)** de este repositorio y descomprímelo.
-2. Abre **SQL Server Management Studio (SSMS)**, conéctate a `.\SQLEXPRESS` y ejecuta el script `NEXUS_DB.sql` incluido en la carpeta para crear la base de datos y las 5 tablas iniciales.
-3. Ejecuta **`NEXUS.exe`**.
+---
 
-### Opción B — Compilación desde código fuente
-1. Clona el repositorio:
-   ```bash
-   git clone [https://github.com/Jul-Lar/NEXUS-Proyecto.git](https://github.com/Jul-Lar/NEXUS-Proyecto.git)
-Ejecuta NEXUS_DB.sql en tu instancia local .\SQLEXPRESS.
+## 📚 Documentación Oficial del Proyecto (Hito 5)
+* 📖 **[Manual de Usuario](docs/Manual%20Usuario.md):** Guía paso a paso de instalación, creación de perfil/nave, controles y guardado de partidas.
+* ⚙️ **[Manual Técnico y de Despliegue](docs/Manual_Tecnico.md):** Arquitectura en capas, clases POO, modelo relacional (`NEXUS_DB`) y guía de compilación para desarrolladores.
+* 🧪 **[Reporte de Pruebas y Aceptación (QA)](docs/pruebas-debugging.md):** Matriz de casos de prueba, correcciones aplicadas y limitaciones conocidas.
+* 👨‍💻 **[Informe de Aportes Individuales](docs/APORTES_INDIVIDUALES.md):** Trazabilidad técnica, commits, issues y módulos desarrollados.
 
-Abre la solución .sln en Visual Studio 2022, restaura los paquetes NuGet (Microsoft.Data.SqlClient, OpenCvSharp4) y presiona F5 (o compila en modo Release).
+---
 
-3. Datos y Flujo de Prueba para QA
-Inicio de sesión estándar: Escribe cualquier nombre de piloto en la pantalla inicial (ej. Comandante_QA) y presiona Iniciar para crear un perfil nuevo en SQL Server con 100 de Energía, 100 de Estabilidad y la nave Caza Estelar V-9.
+## 🎬 Presentación y Demo Comercial (Demo Day — 14/12/2026)
+* 🎥 **Video Comercial (3–5 min):** `[PENDIENTE_LINK_VIDEO_YOUTUBE_O_DRIVE]`
+* 📊 **Presentación de Defensa Técnica:** `[PENDIENTE_LINK_DIAPOSITIVAS]`
 
-Acceso Biométrico Facial (Opcional): Presiona Registrar Rostro frente a la cámara web y luego Acceso Facial para validar la autenticación automática y la carga de partida guardada.
+---
 
-Controles en cabina y minijuegos:
+## 🛠️ Stack Tecnológico
+* **Lenguaje / Framework:** C# 12 · .NET 8.0 (`net8.0-windows`) · Windows Forms
+* **Base de Datos:** Microsoft SQL Server (`NEXUS_DB` — 5 tablas normalizadas, consultas SQL parametrizadas)
+* **Librerías:** `OpenCvSharp4` (visión artificial) · `System.Speech` (síntesis de voz)
+* **Despliegue:** ClickOnce (`app.publish`)
 
-Teclado: Flechas direccionales o W A S D para movimiento, Espacio para disparo/salto.
+---
 
-Mando físico / móvil: Compatible automáticamente mediante winmm.dll (botones X, Cuadrado, Círculo, Triángulo).
+## 👤 Autor
+* **Julio Lara** — [@Jul-Lar](https://github.com/Jul-Lar)  
+* *Asignatura:* Programación II — Software Engineering Bootcamp 2026 | *Docente:* Ing. Diego Cárdenas S.
 
-Persistencia (Guardar / Continuar): Realiza un salto de sector o completa un minijuego (Aviones 1945 / Exploración Metal Slug), cierra el juego, vuelve a abrirlo y entra a Base de Datos de Partidas para verificar que tu XP, FragmentosDatos, inventario y estado de misión se conservaron en NEXUS_DB.
+```
 
-4. Funcionalidades Disponibles (v1.0.0-rc.1)
-Cabina principal interactiva con telemetría en tiempo real (Energía, Estabilidad, Peligro, XP y Escudos).
+---
 
-Dos modos de minijuego integrados a 60 FPS (FormAviones1945 y FormExploracionMetalSlug con niebla de guerra).
+### Paso 2: Estructura de tus Diapositivas para la Defensa Final (`14/12/2026`)
 
-Autenticación biométrica facial con cámara web (OpenCvSharp4) y retroalimentación por voz (System.Speech).
+Para asegurar los puntos de **Presentación y Mercado** y **Defensa Técnica**, arma tu presentación en **7 diapositivas concretas** (en Canva, PowerPoint o Google Slides):
 
-Soporte nativo para mandos DirectInput/PlayStation y control remoto móvil.
+1. **Portada:** Nombre del producto (**NEXUS v1.0.0**), subtítulo (*Exploración Espacial Táctica con Persistencia SQL y Síntesis de Voz*), tu nombre (`Julio Lara`) y fecha (`14/12/2026`).
+2. **Problema y Propuesta de Valor:**
+* *Problema:* Muchos simuladores y juegos educativos de escritorio carecen de persistencia real, escalabilidad modular e interacción multimodal (voz/visión).
+* *Solución:* **NEXUS** ofrece una experiencia inmersiva en C# con guardado transaccional en SQL Server, narración auditiva (`System.Speech`) y visión por computadora (`OpenCvSharp4`).
 
-Guardado transaccional completo (CRUD) en SQL Server (Jugadores, Naves, Partidas, InventarioPartida, EstadoMisionPartida).
 
-5. Limitaciones Conocidas
-Cadena de conexión fija: La conexión apunta por defecto a Server=.\SQLEXPRESS;Database=NEXUS_DB;Trusted_Connection=True; en GestorGuardado.cs (pendiente extraer a appsettings.json).
+3. **Arquitectura y Calidad Técnica en C#:**
+* Muestra un esquema simple de 3 capas: **Presentación** (`NexusForms`) $\rightarrow$ **Dominio POO** (`Jugador`, `Nave`, `Partida`, `InventarioItem`, `EstadoMision`) $\rightarrow$ **Acceso a Datos** (`SqlCommand` parametrizado + `try-catch`).
+* Destaca las buenas prácticas: cero credenciales hardcodeadas, prevención de inyección SQL y despliegue autónomo mediante ClickOnce.
 
-Consultas T-SQL embebidas: Las operaciones contra SQL Server usan consultas parametrizadas directas en C# en lugar de procedimientos almacenados.
 
-Almacenamiento biométrico local: Los perfiles faciales se guardan en carpetas locales de la PC y aún no se sincronizan dentro de SQL Server.
+4. **Diseño e Integración con Base de Datos (`NEXUS_DB`):**
+* Muestra el diagrama o esquema de las **5 tablas** (`Jugadores`, `Naves`, `Partidas`, `InventarioPartida`, `EstadoMisionPartida`) y explica cómo se garantiza la integridad referencial al guardar y cargar partidas.
+
+
+5. **Decisiones Técnicas y Problemas Resueltos:**
+* *Empaquetado de dependencias nativas:* Resolución de rutas relativas incluyendo `Assets`, `runtimes` y `OpenCvSharp4` dentro del instalador ClickOnce (`app.publish`).
+* *Unificación de esquema:* Consolidación de scripts en `01_NEXUS_DB_Completa.sql` para despliegue limpio en un solo paso.
+
+
+6. **Demostración en Vivo (Flujo que mostrarás el lunes):**
+* Iniciar aplicación $\rightarrow$ Crear Comandante y Nave $\rightarrow$ Explorar / recolectar ítem / avanzar misión (escuchando `System.Speech`) $\rightarrow$ **Guardar Partida** $\rightarrow$ Cerrar app $\rightarrow$ Volver a abrir y **Cargar Partida** mostrando que todo persiste intacto.
+
+
+7. **Costos, Viabilidad y Potencial Comercial:**
+* *Costos de desarrollo e infraestructura:* Stack 100 % basado en herramientas gratuitas/open-source (.NET 8, OpenCvSharp4, SQL Server Express, GitHub Releases), manteniendo el costo inicial de licenciamiento en **$0 USD** (solo horas de ingeniería).
+* *Potencial comercial:* Modelo extensible como **motor de entrenamiento táctico gamificado** o **plataforma educativa interactiva** (licenciamiento B2B para institutos/colegios o distribución indie en PC).
+
+
+
+---
