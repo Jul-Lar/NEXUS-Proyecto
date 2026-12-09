@@ -1,0 +1,48 @@
+CREATE DATABASE NEXUS_DB;
+GO
+USE NEXUS_DB;
+GO
+
+CREATE TABLE Jugadores (
+    IdJugador INT IDENTITY(1,1) PRIMARY KEY,
+    Nombre NVARCHAR(100) NOT NULL UNIQUE,
+    ColorTemaArgb INT NOT NULL DEFAULT -16711681,
+    EsElite BIT NOT NULL DEFAULT 0
+);
+
+CREATE TABLE Naves (
+    IdNave INT IDENTITY(1,1) PRIMARY KEY,
+    NombreNave NVARCHAR(100) NOT NULL UNIQUE
+);
+
+INSERT INTO Naves (NombreNave) VALUES ('Caza Estelar V-9'), ('Interceptor Specter-X'), ('Crucero Titán-01');
+
+CREATE TABLE Partidas (
+    IdPartida INT IDENTITY(1,1) PRIMARY KEY,
+    IdJugador INT NOT NULL FOREIGN KEY REFERENCES Jugadores(IdJugador),
+    IdNave INT NOT NULL FOREIGN KEY REFERENCES Naves(IdNave),
+    RealidadAsignada NVARCHAR(50) NOT NULL DEFAULT 'IRIS-07',
+    NivelEnergia INT NOT NULL DEFAULT 100,
+    NivelEstabilidad INT NOT NULL DEFAULT 100,
+    NivelPeligro INT NOT NULL DEFAULT 10,
+    FragmentosDatos INT NOT NULL DEFAULT 0,
+    XP INT NOT NULL DEFAULT 0,
+    EscudosActivos BIT NOT NULL DEFAULT 1,
+    FechaGuardado DATETIME NOT NULL DEFAULT GETDATE()
+);
+
+CREATE TABLE InventarioPartida (
+    IdInventario INT IDENTITY(1,1) PRIMARY KEY,
+    IdPartida INT NOT NULL FOREIGN KEY REFERENCES Partidas(IdPartida) ON DELETE CASCADE,
+    NombreItem NVARCHAR(100) NOT NULL,
+    Cantidad INT NOT NULL DEFAULT 1
+);
+
+CREATE TABLE EstadoMisionPartida (
+    IdEstadoMision INT IDENTITY(1,1) PRIMARY KEY,
+    IdPartida INT NOT NULL UNIQUE FOREIGN KEY REFERENCES Partidas(IdPartida) ON DELETE CASCADE,
+    ZonaAlcanzada BIT NOT NULL DEFAULT 0,
+    NucleoEncontrado BIT NOT NULL DEFAULT 0,
+    EntidadSobrevivida BIT NOT NULL DEFAULT 0
+);
+GO
