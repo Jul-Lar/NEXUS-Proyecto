@@ -1,4 +1,3 @@
-Markdown
 # NEXUS OS — Release Candidate 1 (`v1.0.0-rc.1`)
 
 Videojuego espacial y simulador de cabina interactiva desarrollado en **C# (.NET 8 Windows Forms)** con renderizado GDI+ a 60 FPS, reconocimiento biométrico facial (`OpenCvSharp4`), síntesis de voz (`System.Speech`), soporte para mandos físicos/móviles y persistencia relacional en **SQL Server**.
@@ -58,41 +57,3 @@ Cadena de conexión fija: La conexión apunta por defecto a Server=.\SQLEXPRESS;
 Consultas T-SQL embebidas: Las operaciones contra SQL Server usan consultas parametrizadas directas en C# en lugar de procedimientos almacenados.
 
 Almacenamiento biométrico local: Los perfiles faciales se guardan en carpetas locales de la PC y aún no se sincronizan dentro de SQL Server.
-
-
-Luego entra a la pestaña **Issues** de `Jul-Lar/NEXUS-Proyecto` y abre **3 Issues** rápidos con esos mismos títulos:
-1. `Extraer cadena de conexión a archivo externo appsettings.json`
-2. `Migrar consultas T-SQL de GestorGuardado a Procedimientos Almacenados`
-3. `Almacenar perfiles biométricos faciales en tabla SQL Server`
-
----
-
-### Paso 4: Publicar el Release `v1.0.0-rc.1` en GitHub
-1. Ve a la página principal de `[https://github.com/Jul-Lar/NEXUS-Proyecto](https://github.com/Jul-Lar/NEXUS-Proyecto)`.
-2. A la derecha, haz clic en **Releases** $\rightarrow$ **Draft a new release** (Crear un nuevo lanzamiento).
-3. En **Choose a tag**, escribe exactamente **`v1.0.0-rc.1`** y haz clic en **Create new tag: v1.0.0-rc.1 on publish**.
-4. En **Release title**, escribe: **`NEXUS OS v1.0.0-rc.1 (Release Candidate 1)`**.
-5. En la descripción, pega estas notas de versión:
-
-```markdown
-## NEXUS OS — Release Candidate 1 (`v1.0.0-rc.1`)
-
-Primera versión candidata oficial lista para evaluación de Quality Assurance (QA).
-
-### Funcionalidades Disponibles
-- **Cabina Principal & Telemetría:** Gestión de energía, estabilidad, nivel de peligro, experiencia (XP), fragmentos de datos e inventario en tiempo real.
-- **Minijuegos Integrados (60 FPS):** Modo combate aéreo (`FormAviones1945`) y modo exploración con niebla de guerra (`FormExploracionMetalSlug`).
-- **Biometría & Voz:** Registro e inicio de sesión por reconocimiento facial (`OpenCvSharp4`) con asistente de voz (`System.Speech`).
-- **Controladores:** Soporte para teclado, mandos USB/DirectInput y control móvil.
-- **Persistencia en SQL Server (`NEXUS_DB`):** Guardado y recuperación transaccional de partidas, jugadores, naves, inventario y estado de misión.
-
-### Mejoras Realizadas en RC1
-- Incorporación del script completo de creación de base de datos (`NEXUS_DB.sql`) en el repositorio.
-- Documentación técnica completa (`ENGINEERING_REVIEW.md`) y guía de despliegue/pruebas para QA en `README.md`.
-- Empaquetado binario listo para ejecución directa en Windows x64.
-
-### Limitaciones Conocidas
-- La cadena de conexión requiere una instancia local `.\SQLEXPRESS` con Autenticación de Windows.
-- Las consultas SQL se ejecutan mediante sentencias parametrizadas en `GestorGuardado.cs` (pendiente migración a Stored Procedures).
-- Los vectores de reconocimiento facial se almacenan localmente en el equipo cliente.
-Abajo, donde dice Attach binaries by dropping them here or selecting them, arrastra tu archivo NEXUS-v1.0.0-rc.1-win-x64.zip.
